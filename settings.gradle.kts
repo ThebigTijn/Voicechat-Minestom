@@ -1,13 +1,13 @@
 pluginManagement {
     plugins {
-        val indra = "3.1.3"
+        val indra = "4.1.0"
         id("net.kyori.indra") version indra
         id("net.kyori.indra.publishing") version indra
     }
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.9.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
 rootProject.name = "simple-voice-chat-minestom"

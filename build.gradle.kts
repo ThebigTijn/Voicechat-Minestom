@@ -3,48 +3,26 @@ plugins {
     `maven-publish`
 }
 
-group = "dev.lu15"
-version = "0.2.0-SNAPSHOT"
+group = providers.gradleProperty("group").getOrElse("dev.lu15")
+version = providers.gradleProperty("version").getOrElse("0.2.0-SNAPSHOT")
 
-var minestomCommit = "2026.05.11-1.21.11"
-
-// -----------------------------------------------------------------------
-// Repositories
-// -----------------------------------------------------------------------
+val minestomVersion = "2026.12.05a-26.2"
 
 repositories {
     mavenCentral()
-
-    maven("https://repo.hypera.dev/snapshots/")
-    maven("https://jitpack.io")
-
 }
 
-// -----------------------------------------------------------------------
-// Dependencies
-// -----------------------------------------------------------------------
-
 dependencies {
-    // --- Minestom ---
-    // Pin to the latest Minestom 1.21.x release; update as new builds land.
-    // Check https://github.com/Minestom/Minestom/releases for the newest.
-    compileOnly("com.github.Minestom:Minestom:$minestomCommit")
+    compileOnly("net.minestom:minestom:$minestomVersion")
+    compileOnly("org.slf4j:slf4j-api:2.0.20")
 
-    // --- Opus codec (concentus – pure-Java, no native lib required) ---
-    // Used by the CLIENT-SIDE mod; the server only re-routes raw bytes,
-    // so this is included here only if you want server-side decoding.
-    // Remove if you don't need it.
     implementation("io.github.jaredmdobson:concentus:1.0.2")
 
-    // --- Testing ---
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("net.minestom:minestom:$minestomVersion")
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
-
-// -----------------------------------------------------------------------
-// Java toolchain
-// -----------------------------------------------------------------------
 
 java {
     toolchain {
@@ -54,24 +32,16 @@ java {
     withJavadocJar()
 }
 
-// -----------------------------------------------------------------------
-// Tests
-// -----------------------------------------------------------------------
-
 tasks.test {
     useJUnitPlatform()
 }
 
-// Local-only runnable test server (gitignored). See testserver.gradle.kts.
 if (file("testserver.gradle.kts").exists()) apply(from = "testserver.gradle.kts")
-
-// -----------------------------------------------------------------------
-// Publishing (Hypera snapshots repo, matching the original setup)
-// -----------------------------------------------------------------------
 
 publishing {
     publications {
         create<MavenPublication>("maven") {
+            artifactId = "Voicechat-Minestom"
             from(components["java"])
             pom {
                 name = "simple-voice-chat-minestom"
