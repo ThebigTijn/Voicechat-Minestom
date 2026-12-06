@@ -3,18 +3,26 @@ plugins {
     `maven-publish`
 }
 
-group = providers.gradleProperty("group").getOrElse("dev.lu15")
-version = providers.gradleProperty("version").getOrElse("0.2.0-SNAPSHOT")
+group = "dev.lu15"
+version = "0.3.0-SNAPSHOT"
 
-val minestomVersion = "2026.12.05a-26.2"
+var minestomCommit = "2026.08.28-26.2"
+
+// -----------------------------------------------------------------------
+// Repositories
+// -----------------------------------------------------------------------
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    compileOnly("net.minestom:minestom:$minestomVersion")
-    compileOnly("org.slf4j:slf4j-api:2.0.20")
+    // --- Minestom ---
+    // Matches the lobby in WorldOfKingdoms (gradle/libs.versions.toml).
+    // Check https://github.com/Minestom/Minestom/releases for the newest.
+    compileOnly("net.minestom:minestom:$minestomCommit")
+    // Maven Central Minestom only has slf4j at runtime; the jitpack build exposed it.
+    compileOnly("org.slf4j:slf4j-api:2.0.17")
 
     implementation("io.github.jaredmdobson:concentus:1.0.2")
 
